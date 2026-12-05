@@ -1,7 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Cambia `site` por el dominio final cuando lo tengas (sirve para las etiquetas Open Graph).
+// Publicado en GitHub Pages: https://angelamenast.github.io/morezu/
+// Si más adelante usas un dominio propio (ej. morezu.co), cambia `site` por ese dominio y borra `base`.
 export default defineConfig({
-  site: 'https://morezu.netlify.app',
+  site: 'https://angelamenast.github.io',
+  base: '/morezu',
 });
