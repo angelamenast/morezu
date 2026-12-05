@@ -177,7 +177,7 @@ a { color: inherit; }
   opacity: 0; transition: opacity 0.35s ease;
 }
 .card__img.is-active { opacity: 1; }
-.card__thumbs { display: flex; gap: 0.6rem; margin-top: 0.8rem; }
+.card__thumbs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
 .card__thumb {
   width: 52px; height: 52px; padding: 0; cursor: pointer;
   border: 1px solid var(--line-strong); background: var(--media);
