@@ -1,0 +1,21 @@
+---
+import Logo from './Logo.astro';
+import Divider from './Divider.astro';
+import { site } from '../data/site';
+---
+<header class="hero">
+  <div class="hero__glow hero__glow--a"></div>
+  <div class="hero__glow hero__glow--b"></div>
+  <div class="hero__glow hero__glow--c"></div>
+  <div class="hero__frame">
+    <p class="kicker">Creaciones hechas con amor</p>
+    <Divider icon="spark" />
+    <Logo />
+    <p class="hero__sub">Velas artesanales</p>
+    <p class="script hero__tagline">{site.lema}</p>
+    <a href="#catalogo" class="btn">Ver catálogo
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </a>
+    <p class="hero__foot">Hecho a mano · Colombia</p>
+  </div>
+</header>

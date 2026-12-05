@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import ProductCard from './ProductCard.astro';
+import Divider from './Divider.astro';
+
+const productos = (await getCollection('productos', ({ data }) => data.visible))
+  .sort((a, b) => a.data.orden - b.data.orden);
+---
+<section class="catalogo" id="catalogo">
+  <div class="section-head">
+    <p class="kicker">Detalles que iluminan</p>
+    <h2 class="title">Nuestras velas</h2>
+    <Divider />
+  </div>
+  <div class="grid">
+    {productos.map((p) => <ProductCard producto={p} />)}
+  </div>
+</section>
+
+<script>
+  // Galería: al tocar una miniatura se cambia la foto principal de esa tarjeta.
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((card) => {
+    const imgs = card.querySelectorAll<HTMLElement>('.card__img');
+    const thumbs = card.querySelectorAll<HTMLButtonElement>('.card__thumb');
+    thumbs.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.index);
+        imgs.forEach((el, j) => el.classList.toggle('is-active', i === j));
+        thumbs.forEach((el, j) => el.classList.toggle('is-active', i === j));
+      }),
+    );
+  });
+</script>

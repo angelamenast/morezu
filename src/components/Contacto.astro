@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import Divider from './Divider.astro';
+import { site, waLink, igLink } from '../data/site';
+import foto from '../assets/productos/ramos.jpeg';
+---
+<footer class="contacto" id="contacto">
+  <h2 class="script contacto__title">Gracias por elegirnos</h2>
+  <Divider />
+  <div class="contacto__frame">
+    <Image src={foto} alt="Vírgenes con flores y la tarjeta de MOREZU" widths={[880, 400, 1100]} sizes="(max-width: 760px) 92vw, 640px" />
+  </div>
+  <div class="contacto__links">
+    <a href={waLink()} target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+      {site.whatsappVisible}
+    </a>
+    <a href={igLink} target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @{site.instagram}
+    </a>
+  </div>
+  <hr />
+  <p class="contacto__copy">© {site.nombre} – Velas artesanales · {site.lema}</p>
+  <a href="#" class="to-top" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </a>
+</footer>

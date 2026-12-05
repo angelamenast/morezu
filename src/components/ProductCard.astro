@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { waLink } from '../data/site';
+
+interface Props { producto: CollectionEntry<'productos'>; }
+const { data, id } = Astro.props.producto;
+const mensaje = data.mensaje ?? `Hola MOREZU, quiero pedir: ${data.nombre}`;
+const varias = data.imagenes.length > 1;
+---
+<article class="card" data-gallery={varias ? id : undefined}>
+  <div class="card__media">
+    {data.imagenes.map((img, i) => (
+      <Image
+        src={img}
+        alt={`${data.nombre}${varias ? ` – foto ${i + 1}` : ''}`}
+        widths={[360, 560, 800]}
+        sizes="(max-width: 700px) 92vw, 380px"
+        class:list={['card__img', i === 0 && 'is-active']}
+        loading={i === 0 ? 'eager' : 'lazy'}
+      />
+    ))}
+  </div>
+
+  {varias && (
+    <div class="card__thumbs">
+      {data.imagenes.map((img, i) => (
+        <button type="button" class:list={['card__thumb', i === 0 && 'is-active']} data-index={i} aria-label={`Ver foto ${i + 1}`}>
+          <Image src={img} alt="" width={120} />
+        </button>
+      ))}
+    </div>
+  )}
+
+  <div class="card__body">
+    <h3 class="card__title">{data.nombre}</h3>
+    <p class="card__desc">{data.descripcion}</p>
+    {data.nota && <p class="card__note">{data.nota}</p>}
+    <p class="card__price">{data.precio}</p>
+    <a class="btn btn--block" href={waLink(mensaje)} target="_blank" rel="noopener">
+      Pedir por WhatsApp
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+  </div>
+</article>
