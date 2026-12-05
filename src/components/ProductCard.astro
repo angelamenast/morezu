@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { waLink } from '../data/site';
+import Medidas from './Medidas.astro';
 
 interface Props { producto: CollectionEntry<'productos'>; }
 const { data, id } = Astro.props.producto;
@@ -35,6 +36,7 @@ const varias = data.imagenes.length > 1;
   <div class="card__body">
     <h3 class="card__title">{data.nombre}</h3>
     <p class="card__desc">{data.descripcion}</p>
+    {data.medidas && <Medidas valor={data.medidas} />}
     {data.nota && <p class="card__note">{data.nota}</p>}
     <p class="card__price">{data.precio}</p>
     <a class="btn btn--block" href={waLink(mensaje)} target="_blank" rel="noopener">

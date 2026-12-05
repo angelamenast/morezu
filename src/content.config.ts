@@ -11,6 +11,7 @@ const productos = defineCollection({
       descripcion: z.string(),
       precio: z.string(),               // texto tal cual se muestra, ej. "$42.000" o "$8.000 c/u"
       nota: z.string().optional(),      // línea pequeña en negrita, ej. "Se venden por unidad."
+      medidas: z.string().optional(),   // opcional, ej. "10 × 9 cm". Si no se pone, no aparece nada.
       imagenes: z.array(image()).min(1),
       mensaje: z.string().optional(),   // mensaje de WhatsApp; si no hay, se arma con el nombre
       orden: z.number(),
