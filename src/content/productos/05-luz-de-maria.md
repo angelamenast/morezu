@@ -7,7 +7,6 @@ imagenes:
   - ../../assets/productos/luz-de-maria-2.jpeg
   - ../../assets/productos/luz-de-maria-3.jpeg
   - ../../assets/productos/luz-de-maria-4.jpeg
-  - ../../assets/productos/luz-de-maria-5.jpeg
   - ../../assets/productos/luz-de-maria-6.jpg
 orden: 5
 ---
