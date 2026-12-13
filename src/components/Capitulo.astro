@@ -1,0 +1,12 @@
+---
+// Encabezado editorial: "Etiqueta —— Capítulo 0X" + título grande en mayúsculas con remate en itálica.
+interface Props { etiqueta: string; numero: string; titulo: string; italica?: string; tono?: 'claro' | 'oscuro'; }
+const { etiqueta, numero, titulo, italica, tono = 'claro' } = Astro.props;
+---
+<header class:list={['cap', `cap--${tono}`]} data-reveal>
+  <p class="cap__label"><span>{etiqueta}</span><i></i><span>Capítulo {numero}</span></p>
+  <h2 class="display">
+    {titulo}
+    {italica && <em>{italica}</em>}
+  </h2>
+</header>

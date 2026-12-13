@@ -1,0 +1,51 @@
+---
+import Capitulo from './Capitulo.astro';
+import { nosotros } from '../data/nosotros';
+---
+<section class="nos" id="nosotros">
+  <div class="nos__intro">
+    <Capitulo etiqueta="Quiénes somos" numero="01" titulo={nosotros.titulo} italica={nosotros.tituloItalica} />
+    <p class="nos__historia" data-reveal style="--d:120ms">{nosotros.historia}</p>
+  </div>
+
+  <!-- Fe · vela · Luz -->
+  <div class="duo">
+    <div class="duo__side" data-reveal>
+      <p class="duo__word">Fe</p>
+      <p class="duo__text">{nosotros.fe}</p>
+    </div>
+    <div class="duo__candle" data-reveal style="--d:150ms" aria-hidden="true">
+      <svg viewBox="0 0 120 200" width="120" height="200">
+        <defs>
+          <radialGradient id="candleGlow" cx="50%" cy="40%" r="50%">
+            <stop offset="0" stop-color="#ffd9a0" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="wax" x1="0" x2="1">
+            <stop offset="0" stop-color="#f3e2d6"/><stop offset=".5" stop-color="#fffaf4"/><stop offset="1" stop-color="#ead3c3"/>
+          </linearGradient>
+        </defs>
+        <circle class="duo__glow" cx="60" cy="52" r="52" fill="url(#candleGlow)"/>
+        <g class="flame"><path d="M60 22c9 10 13 22 6 33-3 5-9 7-12 4-6-6 0-18 6-37z" fill="#d4895d"/><path d="M60 38c3 5 4 10 1 14-1 2-3 2-4 1-2-3 0-8 3-15z" fill="#ffe3b5"/></g>
+        <rect x="58.5" y="58" width="3" height="10" rx="1.5" fill="#5b3a2e"/>
+        <rect x="34" y="68" width="52" height="112" rx="10" fill="url(#wax)" stroke="#e2c9b8"/>
+        <path d="M34 82c8 4 14-2 20 3s12 1 18-1 10 2 14 0" fill="none" stroke="#e2c9b8" stroke-width="1.5"/>
+        <rect x="24" y="178" width="72" height="10" rx="5" fill="#c9a24b" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="duo__side duo__side--right" data-reveal style="--d:250ms">
+      <p class="duo__word">Luz</p>
+      <p class="duo__text">{nosotros.luz}</p>
+    </div>
+  </div>
+
+  <ol class="valores-grid">
+    {nosotros.valores.map((v, i) => (
+      <li class="valor" data-reveal style={`--d:${i * 110}ms`}>
+        <span class="valor__n">{String(i + 1).padStart(2, '0')}</span>
+        <h3 class="valor__t">{v.titulo}</h3>
+        <p class="valor__p">{v.texto}</p>
+      </li>
+    ))}
+  </ol>
+</section>

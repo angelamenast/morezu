@@ -1,17 +1,33 @@
 ---
 import { getCollection } from 'astro:content';
 import ProductCard from './ProductCard.astro';
-import Divider from './Divider.astro';
+import Capitulo from './Capitulo.astro';
+import { categorias, type Categoria } from '../data/categorias';
 
 const productos = (await getCollection('productos', ({ data }) => data.visible))
   .sort((a, b) => a.data.orden - b.data.orden);
+
+// Solo aparecen los filtros de categorías que tienen al menos una vela.
+const conteo = productos.reduce<Record<string, number>>((acc, p) => {
+  acc[p.data.categoria] = (acc[p.data.categoria] ?? 0) + 1;
+  return acc;
+}, {});
+const filtros = (Object.keys(categorias) as Categoria[]).filter((c) => conteo[c]);
 ---
 <section class="catalogo" id="catalogo">
-  <div class="section-head">
-    <p class="kicker">Detalles que iluminan</p>
-    <h2 class="title">Nuestras velas</h2>
-    <Divider />
+  <Capitulo etiqueta="Detalles que iluminan" numero="02" titulo="Nuestras velas," italica="hechas para iluminar." />
+
+  <div class="filters" role="toolbar" aria-label="Filtrar velas" data-reveal>
+    <button type="button" class="chip is-active" data-filter="todas" aria-pressed="true">
+      Todas <span class="chip__n">{productos.length}</span>
+    </button>
+    {filtros.map((c) => (
+      <button type="button" class="chip" data-filter={c} aria-pressed="false">
+        {categorias[c]} <span class="chip__n">{conteo[c]}</span>
+      </button>
+    ))}
   </div>
+
   <div class="grid">
     {productos.map((p) => <ProductCard producto={p} />)}
   </div>
@@ -30,4 +46,18 @@ const productos = (await getCollection('productos', ({ data }) => data.visible))
       }),
     );
   });
+
+  // Filtros por categoría.
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('.card[data-cat]');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => {
+        c.classList.toggle('is-active', c === chip);
+        c.setAttribute('aria-pressed', String(c === chip));
+      });
+      cards.forEach((card) => { card.hidden = !(f === 'todas' || card.dataset.cat === f); });
+    }),
+  );
 </script>

@@ -1,19 +1,17 @@
 ---
 import { Image } from 'astro:assets';
-import Divider from './Divider.astro';
 import { waLink } from '../data/site';
 import foto from '../assets/productos/recuerdo-de-fe-2.jpeg';
 ---
 <section class="perso" id="personalizados">
-  <div class="perso__media">
+  <div class="perso__media" data-reveal>
     <div class="perso__frame">
       <Image src={foto} alt="Recuerdos de primera comunión MOREZU" widths={[480, 720, 1000]} sizes="(max-width: 860px) 92vw, 520px" />
     </div>
   </div>
-  <div class="perso__text">
-    <p class="kicker">Un detalle para recordar</p>
-    <h2 class="title title--left">Velas para tus momentos especiales</h2>
-    <Divider align="start" />
+  <div class="perso__text" data-reveal style="--d:150ms">
+    <p class="cap__label"><span>Un detalle para recordar</span><i></i><span>Capítulo 03</span></p>
+    <h2 class="display display--left">Velas para tus <em>momentos especiales.</em></h2>
     <p class="perso__p">
       Diseñamos velas y recuerdos para bautizos, primeras comuniones, confirmaciones, matrimonios
       y fechas especiales. Cuéntanos tu idea y te enviamos una cotización.

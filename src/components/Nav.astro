@@ -1,0 +1,65 @@
+---
+import { site, waLink } from '../data/site';
+const links = [
+  { href: '#nosotros', texto: 'Quiénes somos' },
+  { href: '#catalogo', texto: 'Catálogo' },
+  { href: '#personalizados', texto: 'Personalizados' },
+  { href: '#contacto', texto: 'Contacto' },
+];
+---
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+<nav class="nav" data-nav aria-label="Principal">
+  <a href="#" class="nav__brand" aria-label="MOREZU, ir al inicio">
+    <svg viewBox="0 0 100 112" width="18" height="20" aria-hidden="true">
+      <ellipse cx="50" cy="56" rx="41" ry="48" fill="none" stroke="currentColor" stroke-width="12"/>
+      <path d="M58 30c6 4 6 16 1 26-3 6-9 8-12 6-4-3-1-12 3-19 3-5 5-10 8-13z" fill="#c9875f"/>
+    </svg>
+    <span>MOREZU</span>
+  </a>
+  <ul class="nav__links" data-menu>
+    {links.map((l) => <li><a href={l.href}>{l.texto}</a></li>)}
+  </ul>
+  <button type="button" class="nav__toggle" data-toggle aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</nav>
+
+<div class="dock" data-dock>
+  <span class="dock__brand">
+    <svg viewBox="0 0 100 112" width="14" height="16" aria-hidden="true"><ellipse cx="50" cy="56" rx="41" ry="48" fill="none" stroke="currentColor" stroke-width="12"/><path d="M58 30c6 4 6 16 1 26-3 6-9 8-12 6-4-3-1-12 3-19 3-5 5-10 8-13z" fill="#c9875f"/></svg>
+    {site.nombre} · velas hechas a mano
+  </span>
+  <a class="dock__btn" href={waLink('Hola MOREZU, quiero hacer un pedido')} target="_blank" rel="noopener">Pedir por WhatsApp</a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const dock = document.querySelector<HTMLElement>('[data-dock]');
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const footer = document.querySelector<HTMLElement>('#contacto');
+
+  let ticking = false;
+  const update = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    const pasoHero = hero ? scrollY > hero.offsetHeight * 0.6 : scrollY > 400;
+    const enFooter = footer ? footer.getBoundingClientRect().top < innerHeight * 0.85 : false;
+    dock?.classList.toggle('is-on', pasoHero && !enFooter);
+    nav?.classList.toggle('is-light', pasoHero);
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+
+  // menú en celular
+  const toggle = document.querySelector<HTMLButtonElement>('[data-toggle]');
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('is-open') ?? false;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('[data-menu] a').forEach((a) =>
+    a.addEventListener('click', () => { nav?.classList.remove('is-open'); toggle?.setAttribute('aria-expanded', 'false'); }),
+  );
+</script>

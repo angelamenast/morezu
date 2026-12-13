@@ -1,8 +1,9 @@
 ---
 nombre: Virgen inmaculada
-descripcion: Delicada velita artesanal de la Virgen Inmaculada, detalles finos y acabado suave. 
+descripcion: Delicada velita artesanal de la Virgen Inmaculada, detalles finos y acabado suave.
+categoria: virgenes
 precio: $8.000
 imagenes:
-  - ../../assets/productos/WhatsApp Image 2026-12-06 at 21.29.18.jpeg
+  - ../../assets/productos/virgen-inmaculada.jpeg
 orden: 9
 ---

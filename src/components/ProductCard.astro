@@ -9,7 +9,7 @@ const { data, id } = Astro.props.producto;
 const mensaje = data.mensaje ?? `Hola MOREZU, quiero pedir: ${data.nombre}`;
 const varias = data.imagenes.length > 1;
 ---
-<article class="card" data-gallery={varias ? id : undefined}>
+<article class="card" data-cat={data.categoria} data-gallery={varias ? id : undefined}>
   <div class="card__media">
     {data.imagenes.map((img, i) => (
       <Image

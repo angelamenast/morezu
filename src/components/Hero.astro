@@ -1,21 +1,50 @@
 ---
 import Logo from './Logo.astro';
-import Divider from './Divider.astro';
 import { site } from '../data/site';
+
+// Chispas doradas que suben por la portada. Se generan una sola vez al compilar.
+const chispas = Array.from({ length: 26 }, () => ({
+  x: Math.round(Math.random() * 100),
+  size: (Math.random() * 3.5 + 1.5).toFixed(1),
+  dur: (Math.random() * 8 + 8).toFixed(1),
+  delay: (Math.random() * -16).toFixed(1),
+  drift: Math.round(Math.random() * 60 - 30),
+}));
 ---
-<header class="hero">
-  <div class="hero__glow hero__glow--a"></div>
-  <div class="hero__glow hero__glow--b"></div>
-  <div class="hero__glow hero__glow--c"></div>
-  <div class="hero__frame">
-    <p class="kicker">Creaciones hechas con amor</p>
-    <Divider icon="spark" />
-    <Logo />
-    <p class="hero__sub">Velas artesanales</p>
-    <p class="script hero__tagline">{site.lema}</p>
-    <a href="#catalogo" class="btn">Ver catálogo
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-    </a>
-    <p class="hero__foot">Hecho a mano · Colombia</p>
+<header class="hero" data-hero>
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__cursor" aria-hidden="true"></div>
+  <div class="hero__sparks" aria-hidden="true">
+    {chispas.map((c) => (
+      <span class="spark" style={`--x:${c.x}%;--s:${c.size}px;--dur:${c.dur}s;--delay:${c.delay}s;--drift:${c.drift}px`}></span>
+    ))}
   </div>
+
+  <div class="hero__content">
+    <p class="hero__kicker hero__in" style="--d:0ms"><i></i>Velas artesanales · Hecho a mano en Colombia<i></i></p>
+    <div class="hero__in" style="--d:150ms"><Logo /></div>
+    <p class="hero__tagline hero__in" style="--d:450ms"><em>{site.lema}.</em></p>
+    <div class="hero__ctas hero__in" style="--d:700ms">
+      <a href="#catalogo" class="btn btn--gold">Ver catálogo</a>
+      <a href="#nosotros" class="btn btn--ghost">Quiénes somos</a>
+    </div>
+  </div>
+
+  <a href="#nosotros" class="hero__scroll" aria-label="Bajar"><span></span></a>
 </header>
+
+<script>
+  // La luz de vela sigue el mouse (solo en computador).
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && fino && !quieto) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--cx', `${e.clientX - r.left}px`);
+      hero.style.setProperty('--cy', `${e.clientY - r.top}px`);
+      hero.classList.add('is-lit');
+    });
+    hero.addEventListener('pointerleave', () => hero.classList.remove('is-lit'));
+  }
+</script>
